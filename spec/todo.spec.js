@@ -10,7 +10,7 @@ describe("todo routes", () => {
   it("(GET /todo ) should respond with todos=[]", async () => {
     let res= await testAgent.get("/todo")
     expect(res.status).toBe(200);
-    expect(res.body.data).toHaveSize(0);
+    expect(res.body.data).toHaveLength(0);
   });
   it("(POST /todo) without auth: should respond with please login first",async()=>{
     let res= await testAgent.post("/todo").send({title:"eat breakfast"})

@@ -11,7 +11,7 @@ describe("user routes", () => {
   it("(GET /user ) should respond with users=[]", async () => {
     let res = await testAgent.get("/user");
     expect(res.status).toBe(200);
-    expect(res.body.data).toHaveSize(0);
+    expect(res.body.data).toHaveLength(0);
   });
   it("(POST /user/signup ) should respond with new user", async () => {
     let newUser = { name: "Ali", email: "test@test.com", password: "1234567" };
@@ -36,7 +36,7 @@ describe("user routes", () => {
 
     expect(res.status).toBe(200);
     expect(res.body.data).toBeDefined();
-    expect(res.body.data.split(".")).toHaveSize(3);
+    expect(res.body.data.split(".")).toHaveLength(3);
   });
   it("(GET /user/id ) should respond with user with id", async () => {
     let newUser = { name: "Hoda", email: "test@test.com", password: "1234567" };
